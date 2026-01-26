@@ -1,0 +1,13 @@
+nasa:
+  api_key: "dqJrSmnmFm96asRcZauCxTJwmbB44NLboTQAmJQM"
+
+stanford_ai:
+  endpoint: "https://aiapi-prod.stanford.edu/v1/images/generations"
+  bearer_token: "sk-FvIGQSNWtRcMRT9g_C27YQ"
+  model: "imagen-3.0-generate-002"
+  size: "1024x1024"
+  response_format: "b64_json"
+  prompt_template: "The following description comes from NASA's Astronomy Picture of the Day.  Use this description to create an image in style typical of NASA Astronomy Picture of the Day that would fit this description: {DESCRIPTION}"
+  chat_endpoint: "https://aiapi-prod.stanford.edu/v1/chat/completions"
+  chat_model: "gemini-2.5-pro"
+  image_description_template: "Please provide a description of this image in the style of NASA's Astronomy Picture of the Day.  It should be approximately 200-300 words, and should include only the actual description.   Do not include a title, credit or any other introductory or response - just provide the description text itself.  {IMAGE_BASE64}"
