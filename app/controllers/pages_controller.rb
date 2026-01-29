@@ -22,7 +22,8 @@ class PagesController < ApplicationController
       api_url = "https://api.nasa.gov/planetary/apod"
       response = HTTP.get(api_url, params: {
         date: @date,
-        api_key: Settings.nasa.api_key
+        api_key: Settings.nasa.api_key,
+        thumbs: true
       })
       Rails.logger.info("APOD API call completed with status: #{response.status}")
 
@@ -36,11 +37,10 @@ class PagesController < ApplicationController
         Rails.logger.info("AI image generation completed")
 
         # Get AI description of NASA image
-        if @apod_data["media_type"] == "image"
-          Rails.logger.info("Starting AI image description for NASA image")
-          @ai_description = fetch_ai_image_description(@apod_data["url"])
-          Rails.logger.info("AI image description completed")
-        end
+        image_url = @apod_data["url"]
+        Rails.logger.info("Starting AI image description for NASA image at #{image_url}")
+        @ai_description = fetch_ai_image_description(image_url)
+        Rails.logger.info("AI image description completed")
       else
         Rails.logger.error("APOD API Error: #{response.status} - #{response.body.to_s}")
         @error = "Error fetching APOD data"
