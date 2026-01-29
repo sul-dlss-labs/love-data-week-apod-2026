@@ -9,7 +9,7 @@
           <%= form.label :date, "Enter a date:" %>
           <%= form.date_field :date, value: @date %>
         </div>
-        <%= form.submit "Get the images", class: "btn btn-primary", id: "submit-btn" %>
+        <%= form.submit "Get the image", class: "btn btn-primary", id: "submit-btn" %>
       </div>
     <% end %>
   </div>
@@ -64,7 +64,7 @@
           </div>
         <% elsif @apod_data %>
           <div class="image-option loading">
-            <div class="option-label">Gemini AI Generated Image</div>
+            <div class="option-label">AI Generated Image</div>
             <div class="loading-message">Failed to generate image</div>
           </div>
         <% end %>
@@ -84,7 +84,7 @@
 
         <% if @ai_description %>
           <div class="description-block gemini-description">
-            <h3>Chat GPT's Description of NASA's image:</h3>
+            <h3>AI Description of NASA's image:</h3>
             <div class="description-content">
               <%= render_markdown(@ai_description) %>
             </div>
@@ -101,7 +101,7 @@
   <!-- Footer -->
   <footer class="footer">
     <p>The NASA images and descriptions come from the <a href="https://api.nasa.gov/">NASA Astronomy Picture of the Day API</a>. <br />
-    The AI generated images and descriptions use the <%= Settings.stanford_ai.chat_model %> model, accessed via the <a href="https://stanford.service-now.com/it_services?id=kb_article&sys_id=763692a097e8aa14e84cf5dce053af09">Stanford AI Playground API.</a></p>
+    The AI generated image from NASA's description uses the <%= Settings.stanford_ai.model %> model and the description of NASA's image uses the <%= Settings.stanford_ai.chat_model %> model, accessed via the <a href="https://stanford.service-now.com/it_services?id=kb_article&sys_id=763692a097e8aa14e84cf5dce053af09">Stanford AI Playground API.</a></p>
   </footer>
 </div>
 
