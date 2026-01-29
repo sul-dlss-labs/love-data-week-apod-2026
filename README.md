@@ -1,4 +1,4 @@
-# APOD NASA Rails Website
+# APOD NASA Website For Love Data Week 2026
 
 A simple Ruby on Rails website for viewing NASA's Astronomy Picture of the Day (APOD) given a date.
 Fetches the NASA image, sends it to the Stanford AI Playground API to fetch a description.
